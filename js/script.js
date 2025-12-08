@@ -1,5 +1,7 @@
 let currentWord = null;
 let wordLetters = [];
+let errorScore = 0;
+let successScore = 0;
 
 const alphabet = 'abcdefghijklmnopqrstuvwxyz';
 const topics = ["Cities", "Animals", "Music"];
@@ -51,12 +53,22 @@ function init() {
     button.classList.add('letter');
     button.innerText = alphabet[i];
     button.addEventListener('click', () => {
-      checkLetter(alphabet[i])
-
-    }) 
+      checkLetter(alphabet[i]);
+      button.classList.add('red');
+      button.disabled = true;
+    });
     gameElements.letters.append(button);
   }
 }
+
+function* showHangmanPartGenerator() {
+  for (let i = 0; i < gameElements.hangman.length; i++) {
+    gameElements.hangman[i].style.display = 'block';
+    yield;
+  }
+}
+
+let showHangmanPart = showHangmanPartGenerator();
 
 function checkLetter(letter) {
   let pos = 0;
@@ -69,16 +81,51 @@ function checkLetter(letter) {
     pos = foundPos + 1;
   }
 
-  if (indexes) {
-    
+  if (indexes.length > 0) {
+    for (let index of indexes) {
+      wordLetters[index].element.innerText = wordLetters[index].letter;
+      successScore++;
+    }
+
+
+    if(successScore == currentWord.length) {
+      gameOver2('You Win!');
+    }
   } else {
-    showHangmanPart();
+    showHangmanPart.next();
+    errorScore++;
+
+    if(errorScore >= gameElements.hangman.length) {
+      gameOver('Game Over');
+    }
   }
+
+
 }
 
-function showHangmanPart() {
-  
+function gameOver(message) {
+  let gameOver = document.querySelector('.over-message');
+  gameOver.innerText = message;
+  gameOver.classList.add('active');
+
+  setTimeout(() => {
+    location.reload();
+  }, 5000);
 }
+
+function gameOver2(message) {
+  let gameOver = document.querySelector('.over-message');
+  gameOver.innerText = message;
+  gameOver.classList.add('active2');
+
+  setTimeout(() => {
+    location.reload();
+  }, 5000);
+}
+
+
+
+
 
 function rand(min, max) {
   min = Math.ceil(min);

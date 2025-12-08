@@ -115,6 +115,10 @@ h1 {
   right: 172px;
 }
 
+.red {
+  background-color: red;
+}
+
 
 
 .word {
@@ -145,4 +149,27 @@ h1 {
 .letter {
   text-transform: uppercase;
   cursor: pointer;
+}
+
+.game-over {
+  position: relative;  
+}
+
+.game-over h2 {
+  font-size: 170px;
+  font-weight: 700;
+  position: absolute;
+  top: -84px;
+  left: -478px;
+  display: none;
+}
+
+.game-over h2.active {
+  color: red;
+  display: block;
+}
+
+.game-over h2.active2 {
+  color: blue;
+  display: block;
 }
