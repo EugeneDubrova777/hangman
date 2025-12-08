@@ -1,7 +1,19 @@
+let state = JSON.parse(window.localStorage.getItem('state'));
+
+if(!state) {
+  state = {
+    topicIndex: null,
+    wordIndex: null,
+    errorScore: 0,
+    successScore: 0
+  }
+}
+
 let currentWord = null;
 let wordLetters = [];
 let errorScore = 0;
 let successScore = 0;
+
 
 const alphabet = 'abcdefghijklmnopqrstuvwxyz';
 const topics = ["Cities", "Animals", "Music"];
@@ -26,10 +38,14 @@ const gameElements = {
   ]
 }
 
+// function localStor(key, value) [
+
+// ]
+
 function init() {
-  let topicIndex = rand(0, topics.length - 1);
+  let topicIndex = state.topicIndex !== null ? state.topicIndex : rand(0, topics.length - 1);
   let wordsSet = words[topics[topicIndex]];
-  let wordIndex = rand(0, wordsSet.length - 1);
+  let wordIndex = state.wordIndex !== null ? state.wordIndex : rand(0, wordsSet.length - 1);
 
   currentWord = wordsSet[wordIndex];
 
@@ -122,10 +138,6 @@ function gameOver2(message) {
     location.reload();
   }, 5000);
 }
-
-
-
-
 
 function rand(min, max) {
   min = Math.ceil(min);
